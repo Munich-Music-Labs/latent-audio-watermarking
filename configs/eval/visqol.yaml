@@ -1,0 +1,18 @@
+packed_root: data/packed/test_set
+split: test
+output_dir: results/
+
+batch_size: 16
+num_workers: 4
+max_samples: null
+seed: 42
+
+visqol_binary: tools/visqol/bazel-bin/visqol
+visqol_model: tools/visqol/model/libsvm_nu_svr_model.txt
+
+models:
+  latent: weights/latent/model.pt
+
+baselines:
+  audioseal: true
+  wavmark: true

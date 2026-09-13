@@ -1,0 +1,16 @@
+checkpoint: weights/latent/model.pt
+packed_root: data/packed/test_set
+split: test
+output_dir: results/latent_analysis
+
+batch_size: 16
+num_workers: 4
+max_samples: null
+
+direction_control:
+  types:
+    - gaussian
+    - time_shuffle
+    - channel_shuffle
+  bandwidths: [24, 6]
+

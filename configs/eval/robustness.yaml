@@ -1,0 +1,146 @@
+watermark_checkpoint: weights/latent/model.pt
+detector_checkpoint: weights/latent/detector.pt
+packed_root: data/packed/test_set
+split: test
+output_dir: results/robustness
+device: null
+seed: 42
+batch_size: 4
+num_workers: 4
+max_samples: null
+
+methods:
+  audioseal: true
+  wavmark: true
+
+attack:
+  type: random
+  chain_k: 1
+  attacks:
+    # Table 4:
+    - name: clean
+      type: identity
+      weight: 0.1
+
+    - name: noise_20db
+      type: noise
+      snr_db: 20
+      weight: 0.1
+
+    - name: pink_noise_20db
+      type: pink_noise
+      snr_db: 20
+      weight: 0.1
+
+    - name: gain_0p1
+      type: gain_jitter
+      gain_min: 0.1
+      gain_max: 0.1
+      weight: 0.1
+
+    - name: lowpass_750hz
+      type: lowpass
+      cutoff_hz: 750
+      Q: 0.707
+      weight: 0.1
+
+    - name: highpass_1500hz
+      type: highpass
+      cutoff_hz: 1500
+      Q: 0.707
+      weight: 0.1
+
+    - name: resample_32khz
+      type: resample
+      target_sr: 32000
+      weight: 0.1
+
+    - name: clipping_0p5
+      type: clipping
+      threshold: 0.5
+      weight: 0.1
+
+    - name: dropout_0p2_len2000
+      type: dropout
+      drop_fraction: 0.2
+      drop_length: 2000
+      weight: 0.1
+
+    - name: smoothing_k12
+      type: smoothing
+      kernel_size: 12
+      weight: 0.1
+
+    - name: echo_delay8000_gain0p5
+      type: echo
+      delay: 8000
+      gain: 0.5
+      weight: 0.1
+
+    # Table 2:
+    - name: codec_roundtrip_x1
+      type: codec_roundtrip
+      weight: 0.1
+    - name: codec_roundtrip_x2
+      type: codec_roundtrip_multipass
+      num_passes: 2
+      weight: 0.1
+    - name: codec_roundtrip_x3
+      type: codec_roundtrip_multipass
+      num_passes: 3
+      weight: 0.1
+    - name: codec_roundtrip_x4
+      type: codec_roundtrip_multipass
+      num_passes: 4
+      weight: 0.1
+
+    - name: encodec_24kbps_x1
+      type: encodec_roundtrip
+      bandwidth: 24
+      weight: 0.1
+    - name: encodec_12kbps_x1
+      type: encodec_roundtrip
+      bandwidth: 12
+      weight: 0.1
+    - name: encodec_6kbps_x1
+      type: encodec_roundtrip
+      bandwidth: 6
+      weight: 0.1
+    - name: encodec_3kbps_x1
+      type: encodec_roundtrip
+      bandwidth: 3
+      weight: 0.1
+    - name: encodec_1p5kbps_x1
+      type: encodec_roundtrip
+      bandwidth: 1.5
+      weight: 0.1
+
+    # Table 3:
+
+    - name: dac_44khz_q7
+      type: dac_44khz_roundtrip
+      n_quantizers: 7
+      weight: 0.1
+    - name: dac_44khz_q8
+      type: dac_44khz_roundtrip
+      n_quantizers: 8
+      weight: 0.1
+    - name: dac_44khz_q9
+      type: dac_44khz_roundtrip
+      n_quantizers: 9
+      weight: 0.1
+
+    - name: ticodec_1g4r
+      type: ticodec_roundtrip
+      residual_layers: 4
+      weight: 0.1
+
+    - name: mp3_32kbps
+      type: mp3_roundtrip
+      bitrate: "32k"
+      weight: 0.1
+
+    - name: aac_64kbps
+      type: aac_roundtrip
+      bitrate: "64k"
+      weight: 0.1

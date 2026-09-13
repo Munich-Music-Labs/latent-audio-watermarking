@@ -1,0 +1,74 @@
+# Frozen watermark-presence detector.
+# Run with: python train_detector.py configs/detector_config.yaml
+
+checkpoint: weights/latent/model.pt
+output_dir: weights/latent/trained/
+
+# null selects CUDA automatically when available. Set to cpu or cuda:1 if needed.
+device: null
+# null inherits the seed stored in the watermark checkpoint.
+seed: null
+
+train:
+  epochs: 10
+  lr: 0.001
+  weight_decay: 0.0
+  batch_size: 8
+  num_workers: 4
+
+  fpr_target: 0.01
+
+attack:
+  type: random
+  chain_k: 1
+  attacks:
+    - type: "noise"
+      snr_db: [20, 50]
+      weight: 0.1
+    - type: "pink_noise"
+      snr_db: [20, 50]
+      weight: 0.1
+    
+    - type: "gain_jitter"
+      gain_min: 0.7
+      gain_max: 1.3
+      weight: 0.1
+
+    - type: "lowpass"
+      cutoff_hz: [1000, 6000]
+      Q: 0.707
+      weight: 0.1
+    - type: "highpass"
+      cutoff_hz: [200, 800]
+      Q: 0.707
+      weight: 0.1
+
+    - type: "resample"
+      target_sr: 32000
+      weight: 0.1
+    
+    - type: "clipping"
+      threshold: [0.6, 1.0]
+      weight: 0.1
+
+    - type: "dropout"
+      drop_fraction: [0.05, 0.10]
+      drop_length: [480, 2400]
+      weight: 0.1
+
+    - type: "smoothing"
+      kernel_size: [2, 10]
+      weight: 0.1
+
+    - type: "echo"
+      delay: [2400, 7200]
+      gain: [0.1, 0.3]
+      weight: 0.1
+
+    - type: "codec_roundtrip_no_quantization"
+      weight: 0.1
+
+  adaptive:
+    ema: 0.8
+    temperature: 1.0
+    eps: 1.0e-6

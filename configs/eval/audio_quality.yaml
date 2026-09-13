@@ -1,0 +1,13 @@
+checkpoint: weights/latent/model.pt
+packed_root: data/packed/test_set
+split: test
+output_dir: results/audio_quality
+
+batch_size: 16
+num_workers: 4
+max_samples: null
+
+baselines:
+  audioseal: true
+  wavmark: true
+

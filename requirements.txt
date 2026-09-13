@@ -1,0 +1,12 @@
+torch==2.8.0
+torchaudio==2.8.0
+pyyaml
+encodec
+soundfile
+pesq
+pystoi
+descript-audio-codec
+audioseal
+wavmark
+julius
+huggingface_hub

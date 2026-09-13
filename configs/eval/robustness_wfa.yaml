@@ -1,0 +1,55 @@
+watermark_checkpoint: weights/latent_wfa/model.pt
+detector_checkpoint: weights/latent_wfa/detector.pt
+packed_root: data/packed/test_set
+split: test
+output_dir: results/robustness_wfa
+device: null
+seed: 42
+batch_size: 4
+num_workers: 4
+max_samples: null
+
+methods:
+  audioseal: false
+  wavmark: false
+
+attack:
+  type: random
+  chain_k: 1
+  attacks:
+    - name: codec_roundtrip_x1
+      type: codec_roundtrip
+      weight: 0.1
+    - name: codec_roundtrip_x2
+      type: codec_roundtrip_multipass
+      num_passes: 2
+      weight: 0.1
+    - name: codec_roundtrip_x3
+      type: codec_roundtrip_multipass
+      num_passes: 3
+      weight: 0.1
+    - name: codec_roundtrip_x4
+      type: codec_roundtrip_multipass
+      num_passes: 4
+      weight: 0.1
+
+    - name: encodec_24kbps_x1
+      type: encodec_roundtrip
+      bandwidth: 24
+      weight: 0.1
+    - name: encodec_12kbps_x1
+      type: encodec_roundtrip
+      bandwidth: 12
+      weight: 0.1
+    - name: encodec_6kbps_x1
+      type: encodec_roundtrip
+      bandwidth: 6
+      weight: 0.1
+    - name: encodec_3kbps_x1
+      type: encodec_roundtrip
+      bandwidth: 3
+      weight: 0.1
+    - name: encodec_1p5kbps_x1
+      type: encodec_roundtrip
+      bandwidth: 1.5
+      weight: 0.1
